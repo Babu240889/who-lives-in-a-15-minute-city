@@ -23,7 +23,7 @@ h2{font-size:clamp(26px,3.4vw,40px)}h3{font-size:19px;letter-spacing:-.01em}
 p{margin:0 0 1em;max-width:68ch}a{color:inherit;text-underline-offset:3px}
 .band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .lede{font-size:18px;color:var(--mute)}.src{font-size:13.5px;color:var(--mute);margin-top:10px}
-.fig{position:relative}.tip{position:fixed;pointer-events:none;z-index:9;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 11px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .12s}
+.dupe{display:none!important}.fig{position:relative}.tip{position:fixed;pointer-events:none;z-index:9;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 11px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .12s}
 .flo[hidden]{display:none}.flo{display:inline-block;margin-top:10px;font-size:14px;font-weight:600}
 iframe.emb{width:100%;border:0;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -108,7 +108,7 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
 <div class="pgrid">
  <div><h3>Our reader</h3><p>The head of Boston's Age Strong Commission, the City department for residents aged 60 and over, preparing next year's budget with the Boston Public Health Commission. A role, not a named official.</p></div>
  <div><h3>What they already know</h3><p>Boston is one of the most walkable cities in America. The City already runs a free Age Strong Shuttle to medical appointments, and Harvard's Family Van brings free health checks to some neighbourhoods.</p></div>
- <div><h3>What they need to know</h3><ul class="guide"><li><a href="#clinics">Where the walkable promise breaks</a></li><li><a href="#who">Who lives there</a></li><li><a href="#why">Why the market has not filled the gap</a></li><li><a href="#whatif">Which levers move the numbers</a></li></ul></div>
+ <div><h3>What they need to know</h3><ul class="guide"><li><a href="#clinics">Where the walkable promise breaks</a></li><li><a href="#who">Who lives there</a></li><li><a href="#why">What may explain where clinics are</a></li><li><a href="#whatif">Which levers move the numbers</a></li></ul></div>
 </div>
 </div></section>
 
@@ -167,7 +167,7 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
 <div class="two">
  <div><h2>Older, not poorer</h2>
  <p>The left-out tracts are not the city's poorest. The population-weighted average of their tracts' median household incomes, $102,043, is about the same as for the rest of Boston ($100,962). More of their households own a car, and more of their residents are over 65.</p>
- <p>Many people chose these neighbourhoods with a car, for space or for price. But people outlive their driving years. When the keys go, a clinic 2 km away is out of reach.</p>
+ <p>Here, 76.6% of households have a car, against 65.7% in the rest of Boston. But people outlive their driving years. When the keys go, a clinic 2 km away is out of reach.</p>
  <blockquote class="quote">“We're dealing with patients who are sicker by the time they come to us.”<cite>Guale Valdez, Mattapan Community Health Center, GBH News, 6 June 2025</cite></blockquote></div>
  <div>
   <h3>Left-out tracts compared with the rest of Boston</h3>
@@ -259,7 +259,7 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
 </style>
 <section class="band" id="why"><div class="wrap two">
  <div><h2>Tracts without a clinic nearby tend to be less dense and better off</h2>
- <p>Tracts without a clinic nearby are less dense and better off. The median tract without a clinic nearby has 6,419 people per km² and a median household income of $110,344; the median tract with one has 10,174 people per km² and $86,203.</p>
+ <p>The median tract without a clinic nearby has 6,419 people per km² and a median household income of $110,344; the median tract with one has 10,174 people per km² and $86,203.</p>
  <p>This pattern is consistent with a market-density explanation, but our analysis cannot establish why clinics chose these locations. A private practice needs a steady stream of patients, so density matters to it. Federally funded health centers are sited using need scores in which poverty weighs heavily. Places like West Roxbury and Hyde Park may fall between the two.</p>
  <p>A 2025 study of Virginia in the Annals of Family Medicine found a similar pattern: geography and market structure, more than health need, decide where primary-care doctors work.</p><figure class="dim"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Dimock_Community_Health_Center_Complex_Boston_MA.jpg/1280px-Dimock_Community_Health_Center_Complex_Boston_MA.jpg" alt="The red-brick Victorian building of the Dimock Community Health Center in Roxbury." onerror="this.closest('figure').hidden=true"><figcaption><b>Dimock Community Health Center, Roxbury.</b> Federally funded health centers like this one serve Boston's higher-need neighbourhoods.<small>Photo: Jameslwoodward, <a href="https://commons.wikimedia.org/wiki/File:Dimock_Community_Health_Center_Complex_Boston_MA.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</small></figcaption></figure></div>
  <div><h3>Density and income of 189 tracts, by clinic access</h3>
@@ -357,9 +357,9 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 <li>Gave each essential its own colour-blind-safe colour (Okabe-Ito) and icon.</li>
 <li>Stated demographics positively: households with a vehicle, not without.</li>
 <li>Added people: the Isotype, a real voice from a community health center, and Margaret, a labelled composite.</li>
-<li>Explained why the market has not opened clinics before showing the what-if.</li>
+<li>Showed the density and income pattern behind clinic locations, stated as a pattern rather than a proven cause, before the what-if.</li>
 <li>Replaced the tile grid, which hid how many people live in each tract, with figures and a real map.</li>
-<li>Ended with three steps that each name who acts.</li></ul></details>
+<li>Ended with three options to assess, each naming who acts and what to check first.</li></ul></details>
 <details><summary>Sources</summary><ul>
 <li>U.S. Census Bureau, American Community Survey 2024 5-year estimates; TIGER/Line tract boundaries and land area.</li>
 <li>OpenStreetMap, snapshot of 5 November 2026 (groceries, parks, clinics, schools).</li>
@@ -483,6 +483,8 @@ fetch('scatter.json').then(r=>r.json()).then(j=>{SC=j;drawSC()});
 if(TOP){
  if(FLO_PUBLISHED)document.querySelectorAll('[data-flo]').forEach(el=>{el.innerHTML=`<iframe class="emb" title="Flourish chart" src="https://flo.uri.sh/visualisation/${el.dataset.flo}/embed" style="height:${el.dataset.h}px" scrolling="no" loading="eager"></iframe>`;el.classList.remove('sc');el.style.height='auto'});
  document.querySelectorAll('[data-dw]').forEach(el=>{const id=EMBED.dw[el.dataset.dw];if(id)el.innerHTML=`<iframe class="emb" title="Datawrapper chart" src="https://datawrapper.dwcdn.net/${id}/" style="height:${el.dataset.h}px" scrolling="no"></iframe>`});
+ /* the embedded charts carry their own title and source: hide the page's duplicate heading and source line */
+ document.querySelectorAll('iframe.emb').forEach(f=>{const fig=f.closest('.fig');let p=fig.previousElementSibling;while(p&&!/^H[34]$/.test(p.tagName)&&!p.classList.contains('fig'))p=p.previousElementSibling;if(p&&/^H[34]$/.test(p.tagName))p.classList.add('dupe');const n=fig.nextElementSibling;if(n&&n.classList.contains('src'))n.classList.add('dupe')});
  /* Flourish draws only after a resize or scroll; nudge each chart once it loads so it shows on landing (e.g. at #who) */
  const nudge=f=>{const h=parseInt(f.style.height);f.style.height=(h+1)+'px';requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.height=h+'px'}))};
  document.querySelectorAll('iframe.emb').forEach(f=>f.addEventListener('load',()=>{nudge(f);setTimeout(()=>nudge(f),1200)}));
