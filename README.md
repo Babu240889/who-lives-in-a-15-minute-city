@@ -1,6 +1,6 @@
 # Who Lives in a 15-Minute City?
 
-Boston has a Walk Score of 83, but 62,097 residents live in census tracts that reach 3 or fewer of 5 everyday essentials within a 15-minute walk (1.2 km). The gap that stands out is primary care. This site tells that story for the head of Boston's Age Strong Commission and ends with three steps that could start now.
+Boston has a Walk Score of 83, but 62,097 residents live in census tracts that reach 3 or fewer of 5 everyday essentials within 1.2 km in a straight line of the tract centre (our proxy for a 15-minute walk). The gap that stands out is primary care. This site tells that story for the head of Boston's Age Strong Commission and ends with three proposals to assess.
 
 **Live site:** https://babu240889.github.io/who-lives-in-a-15-minute-city/
 

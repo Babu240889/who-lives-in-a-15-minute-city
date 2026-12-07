@@ -57,13 +57,13 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
 </style>
 <header class="band hero"><div class="wrap">
 <h1>In walkable Boston, a doctor is the thing that is out of reach</h1>
-<p class="lede">Boston has a Walk Score of 83. But for 62,097 residents at the city's edges, at least two of five everyday essentials sit more than a 15-minute walk away. The gap that stands out is primary care, and it falls hardest on older residents.</p>
+<p class="lede">Boston has a Walk Score of 83. But for 62,097 residents at the city's edges, at least two of five everyday essentials lie beyond our 1.2 km straight-line access threshold, a proxy for a 15-minute walk. The gap that stands out is primary care, and it falls hardest on older residents.</p>
 <div class="hgrid">
  <div class="fig map" id="map1" role="img" aria-label="Map of Boston's 205 census tracts. 23 tracts where residents reach 3 or fewer of 5 essentials are shown in crimson, mostly at the edges: West Roxbury, Hyde Park, East Boston and Allston-Brighton."></div>
  <div>
   <div class="figs">
    <div class="r"><b>62,097</b><span>residents left out, about 1 in 11 Bostonians, in 23 of 205 census tracts</span></div>
-   <div><b>253,851</b><span>people, 38% of the city, have no primary-care clinic within 1.2 km</span></div>
+   <div><b>253,851</b><span>people, 38% of the city, live in tracts with no primary-care clinic within 1.2 km of the tract centre</span></div>
    <div><b>15.1%</b><span>of left-out residents are 65 or older, against 12.8% in the rest of Boston</span></div>
    <div><b>30,850</b><span>would still be left out if three shared clinic-and-grocer sites opened</span></div>
   </div>
@@ -109,7 +109,7 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
 </style>
 <section class="band film" id="film"><div class="wrap">
  <video controls preload="metadata" poster="poster.jpg" src="film.mp4"></video>
- <div><h2>The story in five and a half minutes</h2><p>Our film walks through the same evidence as this page: the left-out edges, the clinic gap, who lives there, why no clinic has come, and what could start now.</p><p style="font-size:14px">Narration is an AI voice. Margaret is a composite, illustrated, not a real person. The quotation from Guale Valdez is real (GBH News, 6 June 2025).</p></div>
+ <div><h2>The story in five and a half minutes</h2><p>Our film walks through the same evidence as this page: the left-out edges, the clinic gap, who lives there, why no clinic has come, and what could be tried.</p><p style="font-size:14px">Narration is an AI voice. Margaret is a composite, illustrated, not a real person. The quotation from Guale Valdez is real (GBH News, 6 June 2025).</p></div>
 </div></section>
 
 <style>
@@ -123,10 +123,10 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
 </style>
 <section class="band" id="clinics"><div class="wrap two">
  <div><h2>Primary care is Boston's outlier gap</h2>
- <p>We counted, for every census tract, which of five everyday essentials sit within 1.2 km of its centre, about a 15-minute walk. Four of the five are close to almost everyone. The clinic is not.</p>
- <p>More than a quarter of a million people, nearly two in five Bostonians, have no primary-care clinic within that distance. That is four times the next gap, groceries. Parks are within reach of all but 50 people.</p>
+ <p>We counted, for every census tract, which of five everyday essentials sit within 1.2 km of its centre in a straight line, our proxy for a 15-minute walk. Four of the five are close to almost everyone. The clinic is not.</p>
+ <p>More than a quarter of a million people, nearly two in five Bostonians, live in tracts with no primary-care clinic within that distance of the tract centre. That is four times the next gap, groceries. Parks are within reach of all but 50 people.</p>
  <p class="src">Primary care only: 29 clinics. Hospitals, urgent care and specialists are not counted.</p></div>
- <div><h3>Residents with none within 1.2 km, by essential</h3>
+ <div><h3>Residents of tracts with none within 1.2 km of the tract centre, by essential</h3>
  <div class="fig" data-flo="31166225" data-h="420"><div class="bars" id="ess"></div></div>
  <p class="src">Source: OpenStreetMap (5 Nov 2026), MBTA GTFS (Fall 2026), MA DESE, ACS 2024 5-year; team analysis of 205 tracts, 666,442 residents.</p>
  <a class="flo" href="https://public.flourish.studio/visualisation/31166225/">Interactive version in Flourish</a></div>
@@ -151,7 +151,7 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
 <section class="band who" id="who"><div class="wrap">
 <div class="two">
  <div><h2>Older, not poorer</h2>
- <p>The left-out tracts are not the city's poorest. Their typical household income, $102,043, matches the rest of Boston ($100,962). More of their households own a car, and more of their residents are over 65.</p>
+ <p>The left-out tracts are not the city's poorest. The population-weighted average of their tracts' median household incomes, $102,043, is about the same as for the rest of Boston ($100,962). More of their households own a car, and more of their residents are over 65.</p>
  <p>Many people chose these neighbourhoods with a car, for space or for price. But people outlive their driving years. When the keys go, a clinic 2 km away is out of reach.</p>
  <blockquote class="quote">“We're dealing with patients who are sicker by the time they come to us.”<cite>Guale Valdez, Mattapan Community Health Center, GBH News, 6 June 2025</cite></blockquote></div>
  <div>
@@ -227,7 +227,7 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
 <div class="sgrid">
  <div class="card"><h3>Age Strong Shuttle</h3><p>Free rides to medical appointments for Boston residents aged 60+.</p><p class="src">Weekdays only, booked ahead. City of Boston, Age Strong Commission.</p></div>
  <div class="card"><h3>Harvard Family Van</h3><p>A mobile clinic offering free health checks in Boston neighbourhoods on a set schedule.</p><p class="src">Harvard Medical School; STAT News, 2022.</p></div>
- <div class="card"><h3>What is missing</h3><p>A ride you must book a day ahead does not replace a clinic you can walk to, and the van does not yet stop in West Roxbury or Hyde Park.</p></div>
+ <div class="card"><h3>What is missing</h3><p>A ride you must book ahead does not replace a clinic within walking distance.</p></div>
 </div>
 </div></section>
 
@@ -238,9 +238,9 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
 </style>
 <section class="band" id="why"><div class="wrap two">
  <div><h2>Too spread out for a practice, too well off for a health center</h2>
- <p>Tracts without a clinic nearby are less dense and better off. A typical one has 6,419 people per km² and a median income of $110,344; a tract with a clinic has 10,174 people per km² and $86,203.</p>
- <p>That is the market at work. A private practice needs a steady stream of patients, so it follows density. Federally funded health centers go where a need score is highest, and poverty weighs heavily in that score. Places like West Roxbury and Hyde Park fall in between.</p>
- <p>A 2025 study of Virginia in the Annals of Family Medicine found the same pattern: geography and market structure, more than health need, decide where primary-care doctors work.</p><figure class="dim"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Dimock_Community_Health_Center_Complex_Boston_MA.jpg/1280px-Dimock_Community_Health_Center_Complex_Boston_MA.jpg" alt="The red-brick Victorian building of the Dimock Community Health Center in Roxbury." onerror="this.closest('figure').hidden=true"><figcaption><b>Dimock Community Health Center, Roxbury.</b> Federally funded health centers like this one serve Boston's higher-need neighbourhoods.<small>Photo: Jameslwoodward, <a href="https://commons.wikimedia.org/wiki/File:Dimock_Community_Health_Center_Complex_Boston_MA.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</small></figcaption></figure></div>
+ <p>Tracts without a clinic nearby are less dense and better off. The median tract without a clinic nearby has 6,419 people per km² and a median household income of $110,344; the median tract with one has 10,174 people per km² and $86,203.</p>
+ <p>This pattern is consistent with a market-density explanation, but our analysis cannot establish why clinics chose these locations. A private practice needs a steady stream of patients, so density matters to it. Federally funded health centers are sited using need scores in which poverty weighs heavily. Places like West Roxbury and Hyde Park may fall between the two.</p>
+ <p>A 2025 study of Virginia in the Annals of Family Medicine found a similar pattern: geography and market structure, more than health need, decide where primary-care doctors work.</p><figure class="dim"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Dimock_Community_Health_Center_Complex_Boston_MA.jpg/1280px-Dimock_Community_Health_Center_Complex_Boston_MA.jpg" alt="The red-brick Victorian building of the Dimock Community Health Center in Roxbury." onerror="this.closest('figure').hidden=true"><figcaption><b>Dimock Community Health Center, Roxbury.</b> Federally funded health centers like this one serve Boston's higher-need neighbourhoods.<small>Photo: Jameslwoodward, <a href="https://commons.wikimedia.org/wiki/File:Dimock_Community_Health_Center_Complex_Boston_MA.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</small></figcaption></figure></div>
  <div><h3>Density and income of 189 tracts, by clinic access</h3>
  <div class="fig sc" id="sc" data-flo="31166230" data-h="520"></div>
  <div class="key"><span><i style="background:var(--clinic);border-radius:50%"></i>No clinic within 1.2 km</span><span><i style="background:var(--grey);border-radius:50%"></i>Has a clinic within 1.2 km</span><span>Dot size = residents</span></div>
@@ -283,7 +283,7 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
  <div><div class="cmp" id="cmp" style="--x:50%"><div class="fig map" id="map2" role="img" aria-label="Boston tracts today, left out in crimson."></div><div class="fig map cmpB" id="map3" role="img" aria-label="Boston tracts with three modelled sites; tracts that cross the line in gold."></div><div class="cbar" aria-hidden="true"><i></i></div><span class="cl l">Today</span><span class="cl r">With three sites</span></div>
  <input type="range" id="cr" min="0" max="100" value="50" aria-label="Drag to compare today with three shared sites">
  <div class="key"><span><i style="background:var(--red)"></i>Left out</span><span><i style="background:var(--gold)"></i>Crosses the line with the sites</span><span><i style="background:#17191c;border-radius:50%"></i>Modelled site</span></div>
- <p class="src">Six tracts move from 3 essentials to 4 or more. Hyde Park is untouched: its residents need the van and the shuttle.</p></div>
+ <p class="src">Six tracts move from 3 essentials to 4 or more. Hyde Park is untouched by the modelled sites, so options like the van and the shuttle matter more there.</p></div>
 </div>
 </div></section>
 
@@ -297,11 +297,11 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
 </style>
 <section class="band path" id="path"><div class="wrap">
 <h2>The path forward</h2>
-<p class="lede">The market alone has not filled this gap. Three steps could start now, each sized to the evidence above.</p>
+<p class="lede">Clinics have not located in these tracts. We propose three options to assess, each sized to the evidence above; each needs a capacity and feasibility check before a pilot.</p>
 <ol>
- <li><h3>Bring care to people</h3><p>Weekly Family Van or health-center van stops at senior centres in West Roxbury and Hyde Park, starting with the six tracts where 4,356 residents aged 65+ live.</p><p class="who-acts">Who acts: Boston Public Health Commission, community health centers, Harvard Family Van</p><a class="ev" href="#focus">The evidence: West Roxbury and Hyde Park</a></li>
- <li><h3>Bring people to care</h3><p>Make the free Age Strong Shuttle easier to use: same-day booking, a single phone number, and priority for residents in left-out tracts. This matters most in Hyde Park, which the sites do not reach.</p><p class="who-acts">Who acts: Age Strong Commission</p><a class="ev" href="#whatif">The evidence: Hyde Park is untouched by the sites</a></li>
- <li><h3>Share one site, on city land</h3><p>Offer city-owned parcels and tax incentives for a clinic and a grocer to share a building. In our model, three such sites halve the number left out, from 62,097 to 30,850.</p><p class="who-acts">Who acts: Planning Department, health centers, grocers</p><a class="ev" href="#whatif">The evidence: the what-if map</a></li>
+ <li><h3>Bring care to people</h3><p>Assess a pilot of regular Family Van or health-center van stops at senior centres in West Roxbury and Hyde Park, starting with the six tracts where 4,356 residents aged 65+ live.</p><p class="who-acts">To check: van capacity and staffing, and which senior centres could host.</p><p class="who-acts">Who acts: Boston Public Health Commission, community health centers, Harvard Family Van</p><a class="ev" href="#focus">The evidence: West Roxbury and Hyde Park</a></li>
+ <li><h3>Bring people to care</h3><p>Assess whether the free Age Strong Shuttle could add same-day booking, a single phone number and priority for residents in left-out tracts. This matters most in Hyde Park, which the modelled sites do not reach.</p><p class="who-acts">To check: vehicle and driver capacity, and cost per added ride.</p><p class="who-acts">Who acts: Age Strong Commission</p><a class="ev" href="#whatif">The evidence: Hyde Park is untouched by the sites</a></li>
+ <li><h3>Share one site, on city land</h3><p>Study whether city-owned parcels and tax incentives could attract a clinic and a grocer to share a building. In our model, three such sites would halve the number left out, from 62,097 to 30,850.</p><p class="who-acts">To check: suitable parcels, operator interest, and clinic staffing.</p><p class="who-acts">Who acts: Planning Department, health centers, grocers</p><a class="ev" href="#whatif">The evidence: the what-if map</a></li>
 </ol>
 <p class="close">Boston is walkable, on average. When the keys go, will it still be a fifteen-minute city for the people at its edges?</p>
 </div></section>
@@ -320,7 +320,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 <h2>Data, method and how this was made</h2>
 <details open><summary>Definitions</summary><ul>
 <li><b>Essentials (5):</b> supermarket or grocery store; primary-care clinic (29); public school (Boston Public Schools or public charter, 118 schools); park; frequent transit (rail stations plus bus stops with a median weekday headway of 15 minutes or better, 7am to 7pm).</li>
-<li><b>15-minute walk:</b> 1.2 km in a straight line from each tract centre.</li>
+<li><b>Access threshold:</b> 1.2 km in a straight line from each tract centre, our proxy for a 15-minute walk. Results describe residents of classified tracts, not individually measured walking access.</li>
 <li><b>Left out:</b> a tract reaching 3 or fewer of the 5. We count residents, not tracts.</li>
 <li><b>Coverage:</b> 205 census tracts, 666,442 residents, ACS 2024 5-year (2020 to 2024).</li></ul></details>
 <details><summary>Limits we know about</summary><ul>
@@ -372,7 +372,7 @@ const ESS=[['Clinic','clinic',253851],['Grocery','grocery',60503],['Public schoo
 document.getElementById('ess').innerHTML=ESS.map(([l,k,v])=>`<div class="bar"><span class="ico">${ic(k)}${l}</span><div class="t"><i style="width:${Math.max(v/253851*100,.6)}%;background:var(--${k})"></i></div><span class="v">${fmt(v)}</span></div>`).join('');
 
 /* older not poorer dumbbells */
-const DB=[['Households with a vehicle',76.6,65.7,'%',50,90],['Residents aged 65+',15.1,12.8,'%',5,25],['Median household income',102043,100962,'$',60000,140000]];
+const DB=[['Households with a vehicle',76.6,65.7,'%',50,90],['Residents aged 65+',15.1,12.8,'%',5,25],['Average of tract median household incomes (population-weighted)',102043,100962,'$',60000,140000]];
 document.getElementById('db').innerHTML=DB.map(([l,a,b,u,lo,hi])=>{const p=v=>(v-lo)/(hi-lo)*100,f=v=>u=='$'?'$'+fmt(v):v+'%';const l1=Math.min(p(a),p(b)),l2=Math.max(p(a),p(b));const near=Math.abs(p(a)-p(b))<9;return `<div><h4>${l}</h4><div class="dbt"><s style="left:${l1}%;width:${l2-l1}%"></s><i style="left:${p(b)}%;background:var(--grey)"></i><i style="left:${p(a)}%;background:var(--red)"></i><em style="left:${p(a)}%;color:var(--red);${near?'transform:translateX(-10%)':''}">${f(a)}</em><em style="left:${p(b)}%;top:34px;color:var(--mute);${near?'transform:translateX(-90%)':''}">${f(b)}</em></div></div>`}).join('');
 
 /* driving years */
