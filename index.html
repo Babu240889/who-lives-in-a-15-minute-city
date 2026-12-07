@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Lives in a 15-Minute City?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a policy brief from a city graphics desk, calm and exact, warm toward the people in it
+   IDEA a municipal street atlas plate: every tract drawn, the left-out edges inked in crimson
+   PICTURE the full Boston tract map, 205 tracts, 23 left-out tracts in crimson, hover for each one
+   COLOUR white ground, near-black ink, crimson for left out, gold for what-if change, Okabe-Ito per essential
+   TYPE Public Sans 800 for findings, Public Sans for text
+   LAYOUT title across the top, map large on the left with key figures stacked beside it; phone: title, map, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121619);--ink:light-dark(#17191c,#ece9e4);--mute:light-dark(#585d63,#a9adb2);--line:light-dark(#e2ded6,#2c3238);--soft:light-dark(#f5f2ec,#1a1f23);--red:light-dark(#C3283F,#ef6b7d);--gold:#E2B13C;--grey:light-dark(#9A968E,#7d7a74);--s5:light-dark(#ece8e0,#262c31);--s4:light-dark(#d5cfc3,#3a424a);--clinic:#D55E00;--grocery:#E69F00;--school:#0072B2;--transit:#009E73;--park:#56B4E9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.4vw,40px)}h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--mute)}.src{font-size:13.5px;color:var(--mute);margin-top:10px}
+.fig{position:relative}.tip{position:fixed;pointer-events:none;z-index:9;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:8px 11px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .12s}
+.flo[hidden]{display:none}.flo{display:inline-block;margin-top:10px;font-size:14px;font-weight:600}
+iframe.emb{width:100%;border:0;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;gap:6px 22px;align-items:center;overflow-x:auto;white-space:nowrap;height:54px;font-size:14.5px}
+nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+@media(max-width:700px){nav .wrap a{display:none}}
+</style>
+<nav><div class="wrap"><b>Who Lives in a 15-Minute City?</b><a href="#film">Film</a><a href="#clinics">The gap</a><a href="#who">Who</a><a href="#why">Why</a><a href="#whatif">What if</a><a href="#path">Path forward</a><a href="#data">Data &amp; method</a></div></nav>
+
+<style>
+.hero{padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(24px,3vw,40px)}
+.hero h1{font-size:clamp(34px,4.6vw,56px);max-width:24ch}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;margin-top:18px}
+.map svg{width:100%;height:auto;display:block}
+.map path{stroke:var(--bg);stroke-width:1.2;cursor:pointer;transition:fill .5s}
+.map path:hover,.map path.on{stroke:var(--ink);stroke-width:2.6}
+.map text{font:700 30px "Public Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:7px;pointer-events:none}
+@media(max-width:600px){.map text{font-size:50px;stroke-width:11px}}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:8px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.figs{display:grid;gap:0}.figs div{border-top:1px solid var(--line);padding:14px 0}
+.figs b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.figs span{font-size:15px;color:var(--mute)}.figs .r b{color:var(--red)}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}}
+</style>
+<header class="band hero"><div class="wrap">
+<h1>In walkable Boston, a doctor is the thing that is out of reach</h1>
+<p class="lede">Boston has a Walk Score of 83. But for 62,097 residents at the city's edges, at least two of five everyday essentials sit more than a 15-minute walk away. The gap that stands out is primary care, and it falls hardest on older residents.</p>
+<div class="hgrid">
+ <div class="fig map" id="map1" role="img" aria-label="Map of Boston's 205 census tracts. 23 tracts where residents reach 3 or fewer of 5 essentials are shown in crimson, mostly at the edges: West Roxbury, Hyde Park, East Boston and Allston-Brighton."></div>
+ <div>
+  <div class="figs">
+   <div class="r"><b>62,097</b><span>residents left out, about 1 in 11 Bostonians, in 23 of 205 census tracts</span></div>
+   <div><b>253,851</b><span>people, 38% of the city, have no primary-care clinic within 1.2 km</span></div>
+   <div><b>15.1%</b><span>of left-out residents are 65 or older, against 12.8% in the rest of Boston</span></div>
+   <div><b>30,850</b><span>would still be left out if three shared clinic-and-grocer sites opened</span></div>
+  </div>
+  <div class="key"><span><i style="background:var(--red)"></i>Left out: 3 or fewer of 5</span><span><i style="background:var(--s4)"></i>4 of 5</span><span><i style="background:var(--s5)"></i>All 5</span><span><i style="background:repeating-linear-gradient(45deg,var(--s5) 0 3px,var(--grey) 3px 5px)"></i>Parks, islands, airport: under 200 residents</span></div>
+  <p class="src">Hover or tap a tract for its residents, score and missing essentials. Left out = a tract centre reaches 3 or fewer of: grocery, primary-care clinic, public school, park, frequent transit, within 1.2 km in a straight line.</p>
+ </div>
+</div>
+</div></header>
+
+<style>
+.iso{border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px);padding-bottom:clamp(24px,3vw,40px)}
+.iso .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(18px,3vw,40px);align-items:center}
+.iso h2{font-size:clamp(24px,2.8vw,34px)}.iso p{font-size:15.5px;color:var(--mute)}
+#isof svg{display:block;width:100%}
+@media(max-width:760px){.iso .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band iso"><div class="wrap">
+ <div><h2>666 figures, one for every 1,000 Bostonians. 62 are left out.</h2><p>Counting people, not tracts: each figure is 1,000 residents. The crimson ones live in tracts that reach 3 or fewer of the 5 essentials.</p></div>
+ <div id="isof" role="img" aria-label="666 human figures, each standing for 1,000 residents; 62 are crimson, for the 62,097 residents left out."></div>
+</div></section>
+
+<style>
+.persona{background:var(--soft)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+.pgrid h3{margin-bottom:.35em}.guide{list-style:none;padding:0;margin:0;display:grid;gap:6px}.guide a{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;align-items:center}.guide a::after{content:"\2193";color:var(--red)}.guide a:hover{border-color:var(--ink)}.pgrid p{font-size:15.5px}
+@media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band persona"><div class="wrap">
+<h2>Written for the person who decides where help goes</h2>
+<div class="pgrid">
+ <div><h3>Our reader</h3><p>The head of Boston's Age Strong Commission, the City department for residents aged 60 and over, preparing next year's budget with the Boston Public Health Commission. A role, not a named official.</p></div>
+ <div><h3>What they already know</h3><p>Boston is one of the most walkable cities in America. The City already runs a free Age Strong Shuttle to medical appointments, and Harvard's Family Van brings free health checks to some neighbourhoods.</p></div>
+ <div><h3>What they need to know</h3><ul class="guide"><li><a href="#clinics">Where the walkable promise breaks</a></li><li><a href="#who">Who lives there</a></li><li><a href="#why">Why the market has not filled the gap</a></li><li><a href="#whatif">Which levers move the numbers</a></li></ul></div>
+</div>
+</div></section>
+
+<style>
+.film{background:#14202a;color:#eef0f2}
+.film .wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.film video{width:100%;display:block;border-radius:8px;background:#000;aspect-ratio:16/9}
+.film p{color:#c4cad0}.film h2{color:#fff}
+@media(max-width:820px){.film .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band film" id="film"><div class="wrap">
+ <video controls preload="metadata" poster="poster.jpg" src="film.mp4"></video>
+ <div><h2>The story in five and a half minutes</h2><p>Our film walks through the same evidence as this page: the left-out edges, the clinic gap, who lives there, why no clinic has come, and what could start now.</p><p style="font-size:14px">Narration is an AI voice. Margaret is a composite, illustrated, not a real person. The quotation from Guale Valdez is real (GBH News, 6 June 2025).</p></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(22px,4vw,56px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:12px;margin-top:6px}
+.bar{display:grid;grid-template-columns:9.6em minmax(0,1fr) 6.2em;gap:10px;align-items:center;font-size:15px}
+.bar .t{height:26px;background:var(--soft);border-radius:0 4px 4px 0}.bar .t i{display:block;height:100%;border-radius:0 4px 4px 0}
+.bar .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ico{display:inline-flex;align-items:center;gap:8px}.ico svg{width:20px;height:20px;flex:none}
+</style>
+<section class="band" id="clinics"><div class="wrap two">
+ <div><h2>Primary care is Boston's outlier gap</h2>
+ <p>We counted, for every census tract, which of five everyday essentials sit within 1.2 km of its centre, about a 15-minute walk. Four of the five are close to almost everyone. The clinic is not.</p>
+ <p>More than a quarter of a million people, nearly two in five Bostonians, have no primary-care clinic within that distance. That is four times the next gap, groceries. Parks are within reach of all but 50 people.</p>
+ <p class="src">Primary care only: 29 clinics. Hospitals, urgent care and specialists are not counted.</p></div>
+ <div><h3>Residents with none within 1.2 km, by essential</h3>
+ <div class="fig" data-flo="31166225" data-h="420"><div class="bars" id="ess"></div></div>
+ <p class="src">Source: OpenStreetMap (5 Nov 2026), MBTA GTFS (Fall 2026), MA DESE, ACS 2024 5-year; team analysis of 205 tracts, 666,442 residents.</p>
+ <a class="flo" href="https://public.flourish.studio/visualisation/31166225/">Interactive version in Flourish</a></div>
+</div></section>
+
+<style>
+.who{background:var(--soft)}
+.db{display:grid;gap:22px;margin-top:8px}
+.db h4{margin:0 0 6px;font-size:15px;font-weight:600}
+.dbt{position:relative;height:52px;border-bottom:1px solid var(--line)}
+.dbt i{position:absolute;top:27px;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--bg)}
+.dbt s{position:absolute;top:27px;height:3px;background:var(--grey);transform:translateY(-50%);opacity:.5}
+.dbt em{position:absolute;top:0;font-style:normal;font-size:13.5px;font-weight:600;transform:translateX(-50%);white-space:nowrap}
+.quote{border-left:4px solid var(--red);padding:4px 0 4px 18px;margin:26px 0 0;font-size:18px;max-width:52ch}
+.quote cite{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:8px}
+.drive{display:grid;gap:12px;margin-top:10px}
+.drow{display:grid;grid-template-columns:9.6em minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.dtrack{display:flex;height:28px;border-radius:4px;overflow:hidden;gap:2px}
+.dtrack span{display:flex;align-items:center;padding:0 8px;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden}
+</style>
+<section class="band who" id="who"><div class="wrap">
+<div class="two">
+ <div><h2>Older, not poorer</h2>
+ <p>The left-out tracts are not the city's poorest. Their typical household income, $102,043, matches the rest of Boston ($100,962). More of their households own a car, and more of their residents are over 65.</p>
+ <p>Many people chose these neighbourhoods with a car, for space or for price. But people outlive their driving years. When the keys go, a clinic 2 km away is out of reach.</p>
+ <blockquote class="quote">“We're dealing with patients who are sicker by the time they come to us.”<cite>Guale Valdez, Mattapan Community Health Center, GBH News, 6 June 2025</cite></blockquote></div>
+ <div>
+  <h3>Left-out tracts compared with the rest of Boston</h3>
+  <div class="fig" data-flo="31166227" data-h="400"><div class="db" id="db"></div>
+  <div class="key" style="margin-top:14px"><span><i style="background:var(--red);border-radius:50%"></i>Left-out tracts (23)</span><span><i style="background:var(--grey);border-radius:50%"></i>Rest of Boston (182)</span></div></div>
+  <p class="src">Source: ACS 2024 5-year estimates, population-weighted; team analysis.</p>
+  <a class="flo" href="https://public.flourish.studio/visualisation/31166227/">Interactive version in Flourish</a>
+  <h3 style="margin-top:34px">Years Americans aged 70 to 74 live after they stop driving</h3>
+  <div class="fig" data-dw="driving" data-h="260"><div class="drive" id="drive"></div></div>
+  <div class="key"><span><i style="background:var(--s4)"></i>Years still driving</span><span><i style="background:var(--red)"></i>Years after they stop</span></div>
+  <p class="src">Source: Foley et al., American Journal of Public Health, 2002.</p>
+  <a class="flo" href="https://datawrapper.dwcdn.net/3Nh5t/1/">Interactive version in Datawrapper</a>
+ </div>
+</div>
+</div></section>
+
+<style>
+.focus .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.card b{font-size:34px;font-weight:800;line-height:1;display:block;letter-spacing:-.02em}
+.card p{font-size:15px;margin:.5em 0 0}
+.margaret{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;margin-top:26px;background:var(--soft);border-radius:8px;padding:18px}
+.margaret svg{width:120px;height:120px}
+@media(max-width:600px){.focus .cards{grid-template-columns:minmax(0,1fr)}.margaret{grid-template-columns:80px minmax(0,1fr)}.margaret svg{width:80px;height:80px}}
+</style>
+<section class="band focus" id="focus"><div class="wrap two">
+ <div><h2>West Roxbury and Hyde Park show it most clearly</h2>
+ <p>Across the six left-out tracts in these two neighbourhoods live 4,356 people aged 65 or over. In five of those six tracts there is no clinic within reach, and in most there is no frequent bus either.</p>
+ <div class="cards">
+  <div class="card"><b>3,174</b><p>residents 65+ in West Roxbury's left-out tracts, 16% of their population</p></div>
+  <div class="card"><b>1,182</b><p>residents 65+ in Hyde Park's left-out tracts, nearly 1 in 5</p></div>
+ </div>
+ <div class="margaret">
+  <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="var(--s4)"/><path d="M22 112c4-26 20-38 38-38s34 12 38 38z" fill="var(--red)"/><circle cx="60" cy="48" r="20" fill="#e9c9a8"/><path d="M38 46c0-16 10-24 22-24s22 8 22 24c-6-8-14-11-22-11s-16 3-22 11z" fill="#d9d6d0"/><circle cx="53" cy="49" r="5.5" fill="none" stroke="#3a3a3a" stroke-width="1.6"/><circle cx="67" cy="49" r="5.5" fill="none" stroke="#3a3a3a" stroke-width="1.6"/><path d="M58.5 49h3" stroke="#3a3a3a" stroke-width="1.6"/></svg>
+  <p style="margin:0;font-size:15.5px"><b>Picture Margaret.</b> Over seventy, in West Roxbury. She gave up driving last year. Her nearest primary-care clinic is more than 1.2 km away and no frequent bus runs past her street. <span style="color:var(--mute)">Margaret is a composite drawn from the data, not a real person.</span></p>
+ </div></div>
+ <div><h3>Residents aged 65+ living in left-out tracts, by neighbourhood</h3>
+ <div class="fig" data-dw="older65" data-h="440"><div class="bars" id="o65"></div></div>
+ <p class="src">Neighbourhoods with 1,000+ left-out residents. Source: ACS 2024 5-year; team analysis.</p>
+ <a class="flo" href="https://datawrapper.dwcdn.net/OgLKN/1/">Interactive version in Datawrapper</a></div>
+</div></section>
+
+<style>
+.svc{background:var(--soft)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:10px}
+.sgrid .card{background:var(--bg)}.sgrid h3{margin-bottom:.3em}.sgrid .card p{margin:0 0 .4em}
+@media(max-width:820px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band svc"><div class="wrap">
+<h2>Some help already exists, but it is not a doctor down the street</h2>
+<div class="sgrid">
+ <div class="card"><h3>Age Strong Shuttle</h3><p>Free rides to medical appointments for Boston residents aged 60+.</p><p class="src">Weekdays only, booked ahead. City of Boston, Age Strong Commission.</p></div>
+ <div class="card"><h3>Harvard Family Van</h3><p>A mobile clinic offering free health checks in Boston neighbourhoods on a set schedule.</p><p class="src">Harvard Medical School; STAT News, 2022.</p></div>
+ <div class="card"><h3>What is missing</h3><p>A ride you must book a day ahead does not replace a clinic you can walk to, and the van does not yet stop in West Roxbury or Hyde Park.</p></div>
+</div>
+</div></section>
+
+<style>
+.sc{height:clamp(340px,44vw,480px)}.sc svg{position:absolute;inset:0;width:100%;height:100%}
+.sc text{font-size:13px;fill:var(--mute)}.sc .lab{fill:var(--ink);font-weight:600;font-size:14px;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+</style>
+<section class="band" id="why"><div class="wrap two">
+ <div><h2>Too spread out for a practice, too well off for a health center</h2>
+ <p>Tracts without a clinic nearby are less dense and better off. A typical one has 6,419 people per km² and a median income of $110,344; a tract with a clinic has 10,174 people per km² and $86,203.</p>
+ <p>That is the market at work. A private practice needs a steady stream of patients, so it follows density. Federally funded health centers go where a need score is highest, and poverty weighs heavily in that score. Places like West Roxbury and Hyde Park fall in between.</p>
+ <p>A 2025 study of Virginia in the Annals of Family Medicine found the same pattern: geography and market structure, more than health need, decide where primary-care doctors work.</p></div>
+ <div><h3>Density and income of 189 tracts, by clinic access</h3>
+ <div class="fig sc" id="sc" data-flo="31166230" data-h="520"></div>
+ <div class="key"><span><i style="background:var(--clinic);border-radius:50%"></i>No clinic within 1.2 km</span><span><i style="background:var(--grey);border-radius:50%"></i>Has a clinic within 1.2 km</span><span>Dot size = residents</span></div>
+ <p class="src">Tracts with 200+ residents. Sources: ACS 2024 5-year, Census land area; HRSA shortage-designation criteria.</p>
+ <a class="flo" href="https://public.flourish.studio/visualisation/31166230/">Interactive version in Flourish</a></div>
+</div></section>
+
+<style>
+.wi{background:var(--soft)}
+.cmp{position:relative}.cmpB{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x));background:var(--soft)}
+.cbar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--ink);pointer-events:none}
+.cbar i{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--bg)}
+.cbar i::before{content:"\2039  \203A";position:absolute;inset:0;display:grid;place-items:center;color:var(--bg);font-weight:800;font-size:17px;letter-spacing:2px}
+.cl{position:absolute;bottom:6px;font-size:13px;font-weight:700;background:var(--ink);color:var(--bg);padding:3px 9px;border-radius:999px;pointer-events:none}.cl.l{left:6px}.cl.r{right:6px;background:var(--gold);color:#17191c}
+#cr{width:100%;margin:12px 0 4px;accent-color:var(--ink);height:44px;cursor:ew-resize}
+.tog{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg);margin:6px 0 14px}
+.tog button{font:600 15px "Public Sans",sans-serif;border:0;background:none;color:var(--mute);padding:10px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+.tog button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tog button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wnum{font-size:clamp(40px,5vw,60px);font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.wnum small{font-size:16px;font-weight:400;color:var(--mute);letter-spacing:0;display:block;margin-top:8px}
+.nb{display:grid;gap:9px;margin-top:22px}
+.nrow{display:grid;grid-template-columns:12em minmax(0,1fr) 7.4em;gap:10px;align-items:center;font-size:14.5px}
+.ntr{position:relative;height:20px}.ntr i{position:absolute;top:2px;height:16px;border-radius:0 3px 3px 0}
+.nrow .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13.5px}
+@media(max-width:600px){.nrow{grid-template-columns:7.6em minmax(0,1fr) 6.8em;font-size:13.5px}}
+</style>
+<section class="band wi" id="whatif"><div class="wrap">
+<h2>What if a grocer and a clinic shared three sites?</h2>
+<div class="two">
+ <div>
+  <p>We modelled one shared grocery-and-clinic site in each of the three neighbourhoods with the most left-out residents: West Roxbury, East Boston and Allston-Brighton. Drag the slider across the map to see who crosses the line.</p>
+  <div class="tog" role="group" aria-label="Scenario"><button id="bToday" aria-pressed="true">Today</button><button id="bSites" aria-pressed="false">With three sites</button></div>
+  <div class="wnum" id="wnum">62,097<small>residents left out in 23 tracts</small></div>
+  <div class="nb" id="nb"></div>
+  <div class="key" style="margin-top:12px"><span><i style="background:var(--red)"></i>Today</span><span><i style="background:var(--gold)"></i>With three sites</span></div>
+  <p class="src">Modelled sites at tract centres, not real plots of land. Source: team analysis.</p>
+  <a class="flo" href="https://public.flourish.studio/visualisation/31166234/">Interactive version in Flourish</a>
+ </div>
+ <div><div class="cmp" id="cmp" style="--x:50%"><div class="fig map" id="map2" role="img" aria-label="Boston tracts today, left out in crimson."></div><div class="fig map cmpB" id="map3" role="img" aria-label="Boston tracts with three modelled sites; tracts that cross the line in gold."></div><div class="cbar" aria-hidden="true"><i></i></div><span class="cl l">Today</span><span class="cl r">With three sites</span></div>
+ <input type="range" id="cr" min="0" max="100" value="50" aria-label="Drag to compare today with three shared sites">
+ <div class="key"><span><i style="background:var(--red)"></i>Left out</span><span><i style="background:var(--gold)"></i>Crosses the line with the sites</span><span><i style="background:#17191c;border-radius:50%"></i>Modelled site</span></div>
+ <p class="src">Six tracts move from 3 essentials to 4 or more. Hyde Park is untouched: its residents need the van and the shuttle.</p></div>
+</div>
+</div></section>
+
+<style>
+.path ol{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:r}
+.path li{border-top:4px solid var(--ink);padding-top:14px}
+.path li h3{font-size:21px}.path li p{font-size:15.5px}
+.ev{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--red)}.who-acts{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
+.close{margin-top:40px;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.01em;line-height:1.25;max-width:34ch}
+@media(max-width:820px){.path ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band path" id="path"><div class="wrap">
+<h2>The path forward</h2>
+<p class="lede">The market alone has not filled this gap. Three steps could start now, each sized to the evidence above.</p>
+<ol>
+ <li><h3>Bring care to people</h3><p>Weekly Family Van or health-center van stops at senior centres in West Roxbury and Hyde Park, starting with the six tracts where 4,356 residents aged 65+ live.</p><p class="who-acts">Who acts: Boston Public Health Commission, community health centers, Harvard Family Van</p><a class="ev" href="#focus">The evidence: West Roxbury and Hyde Park</a></li>
+ <li><h3>Bring people to care</h3><p>Make the free Age Strong Shuttle easier to use: same-day booking, a single phone number, and priority for residents in left-out tracts. This matters most in Hyde Park, which the sites do not reach.</p><p class="who-acts">Who acts: Age Strong Commission</p><a class="ev" href="#whatif">The evidence: Hyde Park is untouched by the sites</a></li>
+ <li><h3>Share one site, on city land</h3><p>Offer city-owned parcels and tax incentives for a clinic and a grocer to share a building. In our model, three such sites halve the number left out, from 62,097 to 30,850.</p><p class="who-acts">Who acts: Planning Department, health centers, grocers</p><a class="ev" href="#whatif">The evidence: the what-if map</a></li>
+</ol>
+<p class="close">Boston is walkable, on average. When the keys go, will it still be a fifteen-minute city for the people at its edges?</p>
+</div></section>
+
+<style>
+.app{background:var(--soft)}
+.app details{border-top:1px solid var(--line);padding:14px 0}
+.app summary{font-weight:800;font-size:18px;cursor:pointer;min-height:32px}
+.app details[open] summary{margin-bottom:10px}
+.app ul{padding-left:1.2em;margin:0 0 1em;max-width:75ch}.app li{margin-bottom:.35em}
+.tbl{overflow-x:auto}.tbl table{border-collapse:collapse;font-size:14.5px;min-width:460px}
+.tbl th,.tbl td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--line)}.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+</style>
+<section class="band app" id="data"><div class="wrap">
+<h2>Data, method and how this was made</h2>
+<details open><summary>Definitions</summary><ul>
+<li><b>Essentials (5):</b> supermarket or grocery store; primary-care clinic (29); public school (Boston Public Schools or public charter, 118 schools); park; frequent transit (rail stations plus bus stops with a median weekday headway of 15 minutes or better, 7am to 7pm).</li>
+<li><b>15-minute walk:</b> 1.2 km in a straight line from each tract centre.</li>
+<li><b>Left out:</b> a tract reaching 3 or fewer of the 5. We count residents, not tracts.</li>
+<li><b>Coverage:</b> 205 census tracts, 666,442 residents, ACS 2024 5-year (2020 to 2024).</li></ul></details>
+<details><summary>Limits we know about</summary><ul>
+<li>Straight-line distance understates real walking distance across rail lines, highways and hills.</li>
+<li>Tract centres stand in for every home in a tract; residents at a tract's edge may be closer or farther.</li>
+<li>ACS figures are survey estimates with margins of error, largest in small tracts.</li>
+<li>OpenStreetMap may miss or misplace some amenities; we checked clinics and schools against official lists.</li>
+<li>The what-if sites are modelled at tract centres; they are not proposals for specific parcels.</li></ul></details>
+<details><summary>Left out by neighbourhood</summary><div class="tbl"><table><thead><tr><th>Neighbourhood</th><th>Today</th><th>With three sites</th></tr></thead><tbody id="ntab"></tbody></table></div></details>
+<details><summary>Feedback and iterations</summary><p>We tested the story with another team in a peer critique and with the course instructor, and tried several forms before this one: a 14-page report, an Isotype draft, a tile-grid map, a slide deck, a 10-minute film, and this site. What we changed in response:</p><ul>
+<li>Put the finding in the headline and moved the definitions to this appendix.</li>
+<li>Opened on all of Boston before zooming into the left-out edges.</li>
+<li>Gave each essential its own colour-blind-safe colour (Okabe-Ito) and icon.</li>
+<li>Stated demographics positively: households with a vehicle, not without.</li>
+<li>Added people: the Isotype, a real voice from a community health center, and Margaret, a labelled composite.</li>
+<li>Explained why the market has not opened clinics before showing the what-if.</li>
+<li>Replaced the tile grid, which hid how many people live in each tract, with figures and a real map.</li>
+<li>Ended with three steps that each name who acts.</li></ul></details>
+<details><summary>Sources</summary><ul>
+<li>U.S. Census Bureau, American Community Survey 2024 5-year estimates; TIGER/Line tract boundaries and land area.</li>
+<li>OpenStreetMap, snapshot of 5 November 2026 (groceries, parks, clinics, schools).</li>
+<li>MBTA GTFS feed, Fall 2026 (version D, published 3 Nov 2026), weekday of 4 Nov 2026.</li>
+<li>Massachusetts DESE School and District Profiles, accessed 5 November 2026.</li>
+<li>Walk Score, walkscore.com. Foley et al., American Journal of Public Health (2002). Annals of Family Medicine (2025). HRSA shortage-designation criteria. GBH News, 6 June 2025. STAT News (2022). City of Boston, Age Strong Shuttle.</li></ul></details>
+<details><summary>Datasets</summary><p>Submitted with this site: the tract-level access scores (205 tracts), the ACS demographics, the density-income-clinic table behind the scatter, the neighbourhood what-if table, and a data dictionary, as CSV and one Excel workbook.</p></details>
+<details><summary>How this was made (AI statement)</summary>
+<p>The idea, the analysis and the critical decisions are the team's. Data collection was done with the Muse agent, which pulled the Census tracts, ACS data, OpenStreetMap amenities, MBTA GTFS feed and DESE school list, matched the schools, and scored all 205 tracts. Presentation was built with Claude, which turned those checked numbers into the maps, charts, film and this website. Charts were also built in Flourish and Datawrapper. The team checked the definitions, the clinic and school decisions, and every headline figure against the source files.</p></details>
+</div></section>
+
+<footer><div class="wrap">Who Lives in a 15-Minute City? Group 1, DPI 851M Data Visualization, Harvard Kennedy School, Fall 2026: Aigerim Yerlan, Aidar Akkazynov, Babu Abdul Khadeer Mohamad, Jakaphan Suksiri, Karishma Nair, Vijay Pingale.</div></footer>
+<div class="tip" id="tip"></div>
+
+<script>
+{
+const EMBED={dw:{driving:"3Nh5t/1",older65:"OgLKN/1"}}; // paste Datawrapper chart ids here, e.g. "aB3dE"
+const FLO_PUBLISHED=true; // set true once each Flourish chart is published
+if(!FLO_PUBLISHED)document.querySelectorAll('a.flo').forEach(a=>a.hidden=true);
+const TOP=(()=>{try{return window.top===window.self}catch(e){return false}})();
+const fmt=n=>n.toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tip=document.getElementById('tip');
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8);tip.style.left=x+'px';tip.style.top=y+'px'};
+const hideTip=()=>{tip.style.opacity=0};
+
+/* essentials bars */
+const ICON={clinic:'<path d="M8 3h4v5h5v4h-5v5H8v-5H3V8h5z"/>',grocery:'<path d="M2 3h3l2 9h9l2-6H6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="15" cy="16.5" r="1.6"/>',school:'<path d="M10 2l8 4v2H2V6zM4 9h2v6H4zm5 0h2v6H9zm5 0h2v6h-2zM2 16h16v2H2z"/>',transit:'<rect x="4" y="2" width="12" height="13" rx="2"/><rect x="6" y="4" width="8" height="5" fill="var(--bg)"/><circle cx="7" cy="12" r="1.2" fill="var(--bg)"/><circle cx="13" cy="12" r="1.2" fill="var(--bg)"/><path d="M6 15h2v3H6zm6 0h2v3h-2z"/>',park:'<path d="M10 1l6 9h-3l4 6H3l4-6H4z"/><rect x="9" y="15" width="2" height="4"/>'};
+const ic=k=>`<svg viewBox="0 0 20 20" style="color:var(--${k});fill:var(--${k})" aria-hidden="true">${ICON[k]}</svg>`;
+const ESS=[['Clinic','clinic',253851],['Grocery','grocery',60503],['Public school','school',25037],['Frequent transit','transit',24452],['Park','park',50]];
+document.getElementById('ess').innerHTML=ESS.map(([l,k,v])=>`<div class="bar"><span class="ico">${ic(k)}${l}</span><div class="t"><i style="width:${Math.max(v/253851*100,.6)}%;background:var(--${k})"></i></div><span class="v">${fmt(v)}</span></div>`).join('');
+
+/* older not poorer dumbbells */
+const DB=[['Households with a vehicle',76.6,65.7,'%',50,90],['Residents aged 65+',15.1,12.8,'%',5,25],['Median household income',102043,100962,'$',60000,140000]];
+document.getElementById('db').innerHTML=DB.map(([l,a,b,u,lo,hi])=>{const p=v=>(v-lo)/(hi-lo)*100,f=v=>u=='$'?'$'+fmt(v):v+'%';const l1=Math.min(p(a),p(b)),l2=Math.max(p(a),p(b));const near=Math.abs(p(a)-p(b))<9;return `<div><h4>${l}</h4><div class="dbt"><s style="left:${l1}%;width:${l2-l1}%"></s><i style="left:${p(b)}%;background:var(--grey)"></i><i style="left:${p(a)}%;background:var(--red)"></i><em style="left:${p(a)}%;color:var(--red);${near?'transform:translateX(-10%)':''}">${f(a)}</em><em style="left:${p(b)}%;top:34px;color:var(--mute);${near?'transform:translateX(-90%)':''}">${f(b)}</em></div></div>`}).join('');
+
+/* driving years */
+const DRV=[['Men aged 70–74',11,6],['Women aged 70–74',11,10]];
+document.getElementById('drive').innerHTML=DRV.map(([l,a,b])=>`<div class="drow"><span>${l}</span><div class="dtrack"><span style="flex:${a};background:var(--s4)">${a} yrs</span><span style="flex:${b};background:var(--red);color:#fff">${b} yrs</span></div></div>`).join('');
+
+/* older residents by neighbourhood */
+const O65=[['West Roxbury',3174],['East Boston',1406],['Hyde Park',1182],['Roslindale',1063],['Jamaica Plain',599],['Beacon Hill & West End',505],['Roxbury',494],['Allston-Brighton',462],['Dorchester',245],['Mattapan & S. Dorchester',161],['South Boston',55]];
+document.getElementById('o65').innerHTML=O65.map(([l,v])=>{const f=/West Roxbury|Hyde Park/.test(l);return `<div class="bar" style="grid-template-columns:12.5em minmax(0,1fr) 4em"><span style="${f?'font-weight:700':''}">${esc(l)}</span><div class="t" style="background:none"><i style="width:${v/3174*100}%;background:${f?'var(--red)':'var(--grey)'}"></i></div><span class="v">${fmt(v)}</span></div>`}).join('');
+
+/* neighbourhood what-if */
+const NB=[['West Roxbury',19777,5841],['East Boston',11152,0],['Allston-Brighton',6159,0],['Hyde Park',5963,5963],['Roxbury',3556,3556],['Dorchester',3062,3062],['Roslindale',2937,2937],['Beacon Hill & West End',2518,2518],['Mattapan & S. Dorchester',2375,2375],['Jamaica Plain',2354,2354],['South Boston',2082,2082],['Harbor islands, parks & airport',162,162]];
+document.getElementById('ntab').innerHTML=NB.map(([l,a,b])=>`<tr><td>${esc(l)}</td><td class="n">${fmt(a)}</td><td class="n">${fmt(b)}</td></tr>`).join('');
+const nb=document.getElementById('nb');
+const drawNB=on=>{nb.innerHTML=NB.slice(0,8).map(([l,a,b])=>`<div class="nrow"><span>${esc(l)}</span><div class="ntr"><i style="width:${a/19777*100}%;background:var(--red);opacity:${on?.25:1}"></i><i style="width:${on?Math.max(b/19777*100,0):0}%;background:var(--gold);transition:width .6s"></i></div><span class="v">${on?(b===a?fmt(b)+' same':fmt(a)+' → '+fmt(b)):fmt(a)}</span></div>`).join('')};
+drawNB(false);
+
+/* maps */
+const SCORE=s=>s<=3?'var(--red)':s==4?'var(--s4)':'var(--s5)';
+const FILL=(t,s)=>t.p<200?'url(#few)':SCORE(s);
+const ESSN={G:'grocery',C:'clinic',S:'public school',P:'park',T:'frequent transit'};
+let D=null;const maps={};
+const buildMap=(id,opts)=>{
+ const el=document.getElementById(id),W=D.W,H=D.H;
+ const paths=D.t.map((t,i)=>`<path data-i="${i}" d="${t.g.map(r=>'M'+r.map(p=>p.join(',')).join('L')+'Z').join('')}" fill="${FILL(t,t.s)}"/>`).join('');
+ const lab={};D.t.forEach(t=>{if(!/West Roxbury|Hyde Park|East Boston|Allston-Brighton/.test(t.a))return;const r=t.g[0];let x=0,y=0;r.forEach(p=>{x+=p[0];y+=p[1]});(lab[t.a]=lab[t.a]||[]).push([x/r.length,y/r.length,t.p])});
+ const OFF={'West Roxbury':[70,40],'Hyde Park':[60,40],'East Boston':[70,-10],'Allston-Brighton':[0,-60]};
+ const labs=Object.entries(lab).map(([n,a])=>{let sx=0,sy=0;a.forEach(q=>{sx+=q[0];sy+=q[1]});const o=OFF[n]||[0,0];return `<text x="${sx/a.length+o[0]}" y="${sy/a.length+o[1]}" text-anchor="middle">${esc(n)}</text>`}).join('');
+ const sites=opts.sites?D.sites.map(([x,y])=>`<g class="site" style="opacity:0;transition:opacity .4s"><circle cx="${x}" cy="${y}" r="15" fill="var(--ink)" stroke="var(--bg)" stroke-width="4"/><path d="M${x-6} ${y}h12M${x} ${y-6}v12" stroke="var(--bg)" stroke-width="3.2"/></g>`).join(''):'';
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><defs><pattern id="few" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="var(--s5)"/><path d="M0 0v10" stroke="var(--grey)" stroke-width="2.5"/></pattern></defs><g>${paths}</g>${sites}${labs}</svg>`;
+ const svg=el.querySelector('svg');let cur=null;
+ const info=(t,mode)=>{const s=mode?t.s2:t.s;const miss=t.m.split('').filter(Boolean).map(k=>ESSN[k]).join(', ')||'none';return `<b>Tract ${esc(t.n)}</b>, ${esc(t.a)}<br>${fmt(t.p)} residents · ${s} of 5 essentials${mode&&t.s2!==t.s?` (today ${t.s})`:''}<br>Missing today: ${esc(miss)}${t.inc?`<br>Median income $${fmt(t.inc)}`:''}${t.o!=null?` · ${t.o}% aged 65+`:''}`};
+ svg.addEventListener('pointermove',e=>{const p=e.target.closest('path[data-i]');if(!p){hideTip();return}if(cur&&cur!==p)cur.classList.remove('on');cur=p;p.classList.add('on');showTip(e,info(D.t[+p.dataset.i],maps[id].mode))});
+ svg.addEventListener('pointerleave',()=>{hideTip();if(cur)cur.classList.remove('on')});
+ maps[id]={el,mode:0};
+};
+let lastOn=-1;
+const setX=x=>{
+ document.getElementById('cmp').style.setProperty('--x',x+'%');document.getElementById('cr').value=x;
+ const on=x<50?1:0;if(on===lastOn)return;lastOn=on;
+ document.getElementById('bToday').setAttribute('aria-pressed',!on);document.getElementById('bSites').setAttribute('aria-pressed',!!on);
+ document.getElementById('wnum').innerHTML=on?'30,850<small>residents left out in 17 tracts, down from 62,097</small>':'62,097<small>residents left out in 23 tracts</small>';
+ drawNB(on);
+};
+const paintSites=()=>{const m=maps.map3;if(!m)return;m.mode=1;
+ m.el.querySelectorAll('path[data-i]').forEach(p=>{const t=D.t[+p.dataset.i];p.setAttribute('fill',t.p<200?'url(#few)':(t.s<=3&&t.s2>3?'var(--gold)':SCORE(t.s2)))});
+ m.el.querySelectorAll('.site').forEach(g=>g.style.opacity=1)};
+document.getElementById('cr').addEventListener('input',e=>setX(+e.target.value));
+document.getElementById('bToday').addEventListener('click',()=>setX(100));
+document.getElementById('bSites').addEventListener('click',()=>setX(0));
+
+/* scatter */
+let SC=null;const sc=document.getElementById('sc');
+const drawSC=()=>{if(!SC||sc.querySelector('iframe'))return;const W=sc.clientWidth,H=sc.clientHeight,m={l:W<520?44:58,r:14,t:14,b:44};
+ const x0=Math.log10(800),x1=Math.log10(40000),y1=260000;
+ const X=v=>m.l+(Math.log10(Math.max(v,800))-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-v/y1*(H-m.t-m.b),R=p=>Math.sqrt(p)/(W<520?16:12);
+ const xt=W<520?[1000,10000]:[1000,3000,10000,30000],yt=[0,50000,100000,150000,200000,250000];
+ let g=yt.map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v?'$'+v/1000+'k':'0'}</text>`).join('');
+ g+=xt.map(v=>`<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle">${fmt(v)}</text>`).join('')+`<text x="${(W+m.l)/2}" y="${H-6}" text-anchor="middle">People per km² (log scale)</text>`;
+ const pts=[...SC].sort((a,b)=>b[3]-a[3]).map((d,i)=>`<circle data-i="${SC.indexOf(d)}" cx="${X(d[0])}" cy="${Y(d[1])}" r="${R(d[3])}" fill="${d[2]?'var(--grey)':'var(--clinic)'}" fill-opacity="${d[2]?.45:.8}" stroke="var(--bg)" stroke-width="1"/>`).join('');
+ const mx=X(6419),my=Y(110344),cx=X(10174),cy=Y(86203);
+ const ann=`<line x1="${mx}" y1="${my}" x2="${cx}" y2="${cy}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="${mx}" cy="${my}" r="6" fill="var(--clinic)" stroke="var(--ink)" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="6" fill="var(--grey)" stroke="var(--ink)" stroke-width="2"/><text class="lab" x="${mx-10}" y="${my-12}" text-anchor="end">Typical tract, no clinic</text><text class="lab" x="${W<520?cx-10:cx+10}" y="${cy+22}" text-anchor="${W<520?'end':'start'}">Typical tract, with clinic</text>`;
+ sc.innerHTML=`<svg>${g}${pts}${ann}</svg>`};
+const roSC=new ResizeObserver(drawSC);roSC.observe(sc);
+sc.addEventListener('pointermove',e=>{const c=e.target.closest('circle[data-i]');if(!c){hideTip();return}const d=SC[+c.dataset.i];showTip(e,`<b>Tract ${esc(d[4])}</b>, ${esc(d[5])}<br>${fmt(d[0])} people/km² · $${fmt(d[1])}<br>${d[2]?'Has a clinic':'No clinic'} within 1.2 km · ${fmt(d[3])} residents`)});
+sc.addEventListener('pointerleave',hideTip);
+
+/* isotype */
+const isof=document.getElementById('isof');
+const drawIso=()=>{const W=isof.clientWidth;if(!W)return;const n=666,red=62,cols=W<520?37:W<900?55:74,cw=W/cols,rows=Math.ceil(n/cols),ch=cw*1.9;
+ const fig=`<symbol id="pf" viewBox="0 0 10 19"><circle cx="5" cy="3" r="2.6"/><path d="M1.5 7.2h7l-.8 6.2H6.4L6 18.5H4l-.4-5.1H2.3z"/></symbol>`;
+ let u='';for(let i=0;i<n;i++){const r=Math.floor(i/cols),c=i%cols,lo=i>=n-red;u+=`<use href="#pf" x="${(c*cw+cw*.12).toFixed(1)}" y="${(r*ch).toFixed(1)}" width="${(cw*.76).toFixed(1)}" height="${(ch*.92).toFixed(1)}" fill="${lo?'var(--red)':'var(--s4)'}"/>`}
+ isof.innerHTML=`<svg viewBox="0 0 ${W} ${rows*ch}" height="${rows*ch}"><defs>${fig}</defs>${u}</svg>`};
+const roIso=new ResizeObserver(drawIso);roIso.observe(isof);
+
+/* data */
+fetch('tracts.json').then(r=>r.json()).then(j=>{D=j;buildMap('map1',{});buildMap('map2',{});buildMap('map3',{sites:1});paintSites();setX(50)}).catch(()=>{document.getElementById('map1').textContent='Map data could not load.'});
+fetch('scatter.json').then(r=>r.json()).then(j=>{SC=j;drawSC()});
+
+/* embeds: only on a standalone host, where Flourish and Datawrapper iframes are allowed */
+if(TOP){
+ if(FLO_PUBLISHED)document.querySelectorAll('[data-flo]').forEach(el=>{el.innerHTML=`<iframe class="emb" title="Flourish chart" src="https://flo.uri.sh/visualisation/${el.dataset.flo}/embed" style="height:${el.dataset.h}px" scrolling="no"></iframe>`;el.classList.remove('sc');el.style.height='auto'});
+ document.querySelectorAll('[data-dw]').forEach(el=>{const id=EMBED.dw[el.dataset.dw];if(id)el.innerHTML=`<iframe class="emb" title="Datawrapper chart" src="https://datawrapper.dwcdn.net/${id}/" style="height:${el.dataset.h}px" scrolling="no"></iframe>`});
+}
+}
+</script>
+</body>
+</html>
