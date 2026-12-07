@@ -58,6 +58,7 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
 <header class="band hero"><div class="wrap">
 <h1>In walkable Boston, a doctor is the thing that is out of reach</h1>
 <p class="lede">Boston has a Walk Score of 83. But for 62,097 residents at the city's edges, at least two of five everyday essentials lie beyond our 1.2 km straight-line access threshold, a proxy for a 15-minute walk. The gap that stands out is primary care, and it falls hardest on older residents.</p>
+<ul class="ekey" data-ekey aria-label="The five everyday essentials"></ul>
 <div class="hgrid">
  <div class="fig map" id="map1" role="img" aria-label="Map of Boston's 205 census tracts. 23 tracts where residents reach 3 or fewer of 5 essentials are shown in crimson, mostly at the edges: West Roxbury, Hyde Park, East Boston and Allston-Brighton."></div>
  <div>
@@ -80,6 +81,17 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
 #isof svg{display:block;width:100%}
 @media(max-width:760px){.iso .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
+
+<style>
+.core{padding-top:0}.cgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}
+.core figure,.photos figure{margin:0}.core img{display:block;width:100%;height:clamp(200px,26vw,340px);object-fit:cover;border-radius:8px;background:var(--soft)}
+.core figcaption{font-size:14.5px;margin-top:8px}.core figcaption small{display:block;font-size:13px;color:var(--mute);margin-top:3px}.core figcaption small a{color:inherit}
+@media(max-width:820px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band core" aria-label="Photos of central Boston"><div class="wrap cgrid">
+ <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Sailing_On_the_Charles.jpg/1280px-Sailing_On_the_Charles.jpg" alt="Small sailboats on the Charles River, with the Back Bay skyline behind." onerror="this.closest('figure').hidden=true"><figcaption><b>The Charles River and Back Bay.</b> The Boston behind the Walk Score of 83. The left-out tracts are at the city's edges, far from this view.<small>Photo: Eric Kilby, <a href="https://commons.wikimedia.org/wiki/File:Sailing_On_the_Charles.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</small></figcaption></figure>
+ <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Walking_Through_the_Boston_Common_%2810648507956%29.jpg/1280px-Walking_Through_the_Boston_Common_%2810648507956%29.jpg" alt="People walking along a path across Boston Common in autumn, downtown towers behind." onerror="this.closest('figure').hidden=true"><figcaption><b>Boston Common.</b> In the core, almost everything is a short walk away.<small>Photo: Sarah Nichols, <a href="https://commons.wikimedia.org/wiki/File:Walking_Through_the_Boston_Common_(10648507956).jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</small></figcaption></figure>
+</div></section>
 <section class="band iso"><div class="wrap">
  <div><h2>666 figures, one for every 1,000 Bostonians. 62 are left out.</h2><p>Counting people, not tracts: each figure is 1,000 residents. The crimson ones live in tracts that reach 3 or fewer of the 5 essentials.</p></div>
  <div id="isof" role="img" aria-label="666 human figures, each standing for 1,000 residents; 62 are crimson, for the 62,097 residents left out."></div>
@@ -120,6 +132,8 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
 .bar .t{height:26px;background:var(--soft);border-radius:0 4px 4px 0}.bar .t i{display:block;height:100%;border-radius:0 4px 4px 0}
 .bar .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ico{display:inline-flex;align-items:center;gap:8px}.ico svg{width:20px;height:20px;flex:none}
+.ekey{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0 4px;padding:0;list-style:none}.ekey li{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600}.ekey li span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft)}.ekey li svg{width:20px;height:20px}.ekey.sm{margin:4px 0 10px;gap:6px 16px}.ekey.sm li{font-size:14px}.ekey.sm li span{width:28px;height:28px}.ekey.sm li svg{width:17px;height:17px}
+[data-ic] svg{width:17px;height:17px;vertical-align:-3px;margin-right:3px}.tip svg{width:14px;height:14px;vertical-align:-2px;margin-right:2px;filter:brightness(1.6)}
 </style>
 <section class="band" id="clinics"><div class="wrap two">
  <div><h2>Primary care is Boston's outlier gap</h2>
@@ -127,6 +141,7 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
  <p>More than a quarter of a million people, nearly two in five Bostonians, live in tracts with no primary-care clinic within that distance of the tract centre. That is four times the next gap, groceries. Parks are within reach of all but 50 people.</p>
  <p class="src">Primary care only: 29 clinics. Hospitals, urgent care and specialists are not counted.</p></div>
  <div><h3>Residents of tracts with none within 1.2 km of the tract centre, by essential</h3>
+ <ul class="ekey sm" data-ekey aria-label="Bar colours: the five essentials"></ul>
  <div class="fig" data-flo="31166225" data-h="420"><div class="bars" id="ess"></div></div>
  <p class="src">Source: OpenStreetMap (5 Nov 2026), MBTA GTFS (Fall 2026), MA DESE, ACS 2024 5-year; team analysis of 205 tracts, 666,442 residents.</p>
  <a class="flo" href="https://public.flourish.studio/visualisation/31166225/">Interactive version in Flourish</a></div>
@@ -216,6 +231,12 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
  <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Passengers_boarding_MBTA_39_bus_March_2025.jpg/1280px-Passengers_boarding_MBTA_39_bus_March_2025.jpg" alt="Passengers, seen from behind, boarding an MBTA route 39 bus on Huntington Avenue." onerror="this.closest('section').hidden=true"><figcaption><b>Huntington Avenue, Boston.</b> In the city's core, a frequent bus is a short walk away. When the keys go, this is the lifeline.<small>Photo: 4300streetcar, <a href="https://commons.wikimedia.org/wiki/File:Passengers_boarding_MBTA_39_bus_March_2025.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small></figcaption></figure>
 </div></section>
 
+<section class="band photos" aria-label="Photos: transit, housing and food in Boston"><div class="wrap pgrid3">
+ <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Dudley_Square_MBTA_station.jpg/1280px-Dudley_Square_MBTA_station.jpg" alt="The bus station at Nubian Square, Roxbury, with a bus at the platform." onerror="this.closest('figure').hidden=true"><figcaption><b>Nubian Station, Roxbury</b> (then Dudley Square). Most Bostonians live near frequent transit; 24,452 live in tracts that do not.<small>Photo: Tim Pierce, <a href="https://commons.wikimedia.org/wiki/File:Dudley_Square_MBTA_station.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</small></figcaption></figure>
+ <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Triple-decker_porches_on_Rosseter_Street%2C_Dorchester%2C_July_2013.JPG/1280px-Triple-decker_porches_on_Rosseter_Street%2C_Dorchester%2C_July_2013.JPG" alt="A row of triple-decker houses with stacked porches on Rosseter Street, Dorchester." onerror="this.closest('figure').hidden=true"><figcaption><b>Triple-deckers, Dorchester.</b> Dense streets like this: the median tract with a clinic nearby has 10,174 people per km², against 6,419 without one.<small>Photo: Pi.1415926535, <a href="https://commons.wikimedia.org/wiki/File:Triple-decker_porches_on_Rosseter_Street,_Dorchester,_July_2013.JPG">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</small></figcaption></figure>
+ <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Dewey_Square_Farmers_Market_Boston.jpg/1280px-Dewey_Square_Farmers_Market_Boston.jpg" alt="Shoppers at farmers market stalls under white tents in Dewey Square, downtown Boston." onerror="this.closest('figure').hidden=true"><figcaption><b>Dewey Square farmers market, downtown.</b> Groceries are the second gap: 60,503 residents live in tracts with no grocery store within 1.2 km.<small>Photo: NewtonCourt, <a href="https://commons.wikimedia.org/wiki/File:Dewey_Square_Farmers_Market_Boston.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</small></figcaption></figure>
+</div></section>
+
 <style>
 .svc{background:var(--soft)}
 .sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:10px}
@@ -237,14 +258,14 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
 .sc text{font-size:13px;fill:var(--mute)}.sc .lab{fill:var(--ink);font-weight:600;font-size:14px;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 </style>
 <section class="band" id="why"><div class="wrap two">
- <div><h2>Too spread out for a practice, too well off for a health center</h2>
+ <div><h2>Tracts without a clinic nearby tend to be less dense and better off</h2>
  <p>Tracts without a clinic nearby are less dense and better off. The median tract without a clinic nearby has 6,419 people per km² and a median household income of $110,344; the median tract with one has 10,174 people per km² and $86,203.</p>
  <p>This pattern is consistent with a market-density explanation, but our analysis cannot establish why clinics chose these locations. A private practice needs a steady stream of patients, so density matters to it. Federally funded health centers are sited using need scores in which poverty weighs heavily. Places like West Roxbury and Hyde Park may fall between the two.</p>
  <p>A 2025 study of Virginia in the Annals of Family Medicine found a similar pattern: geography and market structure, more than health need, decide where primary-care doctors work.</p><figure class="dim"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Dimock_Community_Health_Center_Complex_Boston_MA.jpg/1280px-Dimock_Community_Health_Center_Complex_Boston_MA.jpg" alt="The red-brick Victorian building of the Dimock Community Health Center in Roxbury." onerror="this.closest('figure').hidden=true"><figcaption><b>Dimock Community Health Center, Roxbury.</b> Federally funded health centers like this one serve Boston's higher-need neighbourhoods.<small>Photo: Jameslwoodward, <a href="https://commons.wikimedia.org/wiki/File:Dimock_Community_Health_Center_Complex_Boston_MA.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</small></figcaption></figure></div>
  <div><h3>Density and income of 189 tracts, by clinic access</h3>
  <div class="fig sc" id="sc" data-flo="31166230" data-h="520"></div>
  <div class="key"><span><i style="background:var(--clinic);border-radius:50%"></i>No clinic within 1.2 km</span><span><i style="background:var(--grey);border-radius:50%"></i>Has a clinic within 1.2 km</span><span>Dot size = residents</span></div>
- <p class="src">Tracts with 200+ residents. Sources: ACS 2024 5-year, Census land area; HRSA shortage-designation criteria.</p>
+ <p class="src">Shows 189 of Boston's 205 tracts: the 16 left out have fewer than 200 residents or no reported median income. Sources: ACS 2024 5-year, Census land area; HRSA shortage-designation criteria.</p>
  <a class="flo" href="https://public.flourish.studio/visualisation/31166230/">Interactive version in Flourish</a></div>
 </div></section>
 
@@ -319,7 +340,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 <section class="band app" id="data"><div class="wrap">
 <h2>Data, method and how this was made</h2>
 <details open><summary>Definitions</summary><ul>
-<li><b>Essentials (5):</b> supermarket or grocery store; primary-care clinic (29); public school (Boston Public Schools or public charter, 118 schools); park; frequent transit (rail stations plus bus stops with a median weekday headway of 15 minutes or better, 7am to 7pm).</li>
+<li><b>Essentials (5):</b> <span data-ic="grocery"></span>supermarket or grocery store; <span data-ic="clinic"></span>primary-care clinic (29); <span data-ic="school"></span>public school (Boston Public Schools or public charter, 118 schools); <span data-ic="park"></span>park; <span data-ic="transit"></span>frequent transit (rail stations plus bus stops with a median weekday headway of 15 minutes or better, 7am to 7pm).</li>
 <li><b>Access threshold:</b> 1.2 km in a straight line from each tract centre, our proxy for a 15-minute walk. Results describe residents of classified tracts, not individually measured walking access.</li>
 <li><b>Left out:</b> a tract reaching 3 or fewer of the 5. We count residents, not tracts.</li>
 <li><b>Coverage:</b> 205 census tracts, 666,442 residents, ACS 2024 5-year (2020 to 2024).</li></ul></details>
@@ -363,11 +384,17 @@ const fmt=n=>n.toLocaleString('en-US');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tip=document.getElementById('tip');
 const showTip=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8);tip.style.left=x+'px';tip.style.top=y+'px'};
-const hideTip=()=>{tip.style.opacity=0};
+const hideTip=()=>{tip.style.opacity=0;document.querySelectorAll('path.on').forEach(p=>p.classList.remove('on'))};
+addEventListener('scroll',hideTip,{passive:true});addEventListener('blur',hideTip);
+document.addEventListener('pointermove',e=>{if(tip.style.opacity==='1'&&!e.target.closest('#map1,#map2,#map3,#sc'))hideTip()},{passive:true});
+document.documentElement.addEventListener('pointerleave',hideTip);
 
 /* essentials bars */
 const ICON={clinic:'<path d="M8 3h4v5h5v4h-5v5H8v-5H3V8h5z"/>',grocery:'<path d="M2 3h3l2 9h9l2-6H6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="15" cy="16.5" r="1.6"/>',school:'<path d="M10 2l8 4v2H2V6zM4 9h2v6H4zm5 0h2v6H9zm5 0h2v6h-2zM2 16h16v2H2z"/>',transit:'<rect x="4" y="2" width="12" height="13" rx="2"/><rect x="6" y="4" width="8" height="5" fill="var(--bg)"/><circle cx="7" cy="12" r="1.2" fill="var(--bg)"/><circle cx="13" cy="12" r="1.2" fill="var(--bg)"/><path d="M6 15h2v3H6zm6 0h2v3h-2z"/>',park:'<path d="M10 1l6 9h-3l4 6H3l4-6H4z"/><rect x="9" y="15" width="2" height="4"/>'};
 const ic=k=>`<svg viewBox="0 0 20 20" style="color:var(--${k});fill:var(--${k})" aria-hidden="true">${ICON[k]}</svg>`;
+const EKEY=[['clinic','Primary-care clinic'],['grocery','Grocery store'],['school','Public school'],['transit','Frequent transit'],['park','Park']];
+document.querySelectorAll('[data-ekey]').forEach(u=>u.innerHTML=EKEY.map(([k,l])=>`<li><span>${ic(k)}</span>${l}</li>`).join(''));
+document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic));
 const ESS=[['Clinic','clinic',253851],['Grocery','grocery',60503],['Public school','school',25037],['Frequent transit','transit',24452],['Park','park',50]];
 document.getElementById('ess').innerHTML=ESS.map(([l,k,v])=>`<div class="bar"><span class="ico">${ic(k)}${l}</span><div class="t"><i style="width:${Math.max(v/253851*100,.6)}%;background:var(--${k})"></i></div><span class="v">${fmt(v)}</span></div>`).join('');
 
@@ -393,7 +420,7 @@ drawNB(false);
 /* maps */
 const SCORE=s=>s<=3?'var(--red)':s==4?'var(--s4)':'var(--s5)';
 const FILL=(t,s)=>t.p<200?'url(#few)':SCORE(s);
-const ESSN={G:'grocery',C:'clinic',S:'public school',P:'park',T:'frequent transit'};
+const ESSN={G:'grocery',C:'clinic',S:'public school',P:'park',T:'frequent transit'};const ESSK={G:'grocery',C:'clinic',S:'school',P:'park',T:'transit'};
 let D=null;const maps={};
 const buildMap=(id,opts)=>{
  const el=document.getElementById(id),W=D.W,H=D.H;
@@ -404,7 +431,7 @@ const buildMap=(id,opts)=>{
  const sites=opts.sites?D.sites.map(([x,y])=>`<g class="site" style="opacity:0;transition:opacity .4s"><circle cx="${x}" cy="${y}" r="15" fill="var(--ink)" stroke="var(--bg)" stroke-width="4"/><path d="M${x-6} ${y}h12M${x} ${y-6}v12" stroke="var(--bg)" stroke-width="3.2"/></g>`).join(''):'';
  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><defs><pattern id="few" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="var(--s5)"/><path d="M0 0v10" stroke="var(--grey)" stroke-width="2.5"/></pattern></defs><g>${paths}</g>${sites}${labs}</svg>`;
  const svg=el.querySelector('svg');let cur=null;
- const info=(t,mode)=>{const s=mode?t.s2:t.s;const miss=t.m.split('').filter(Boolean).map(k=>ESSN[k]).join(', ')||'none';return `<b>Tract ${esc(t.n)}</b>, ${esc(t.a)}<br>${fmt(t.p)} residents · ${s} of 5 essentials${mode&&t.s2!==t.s?` (today ${t.s})`:''}<br>Missing today: ${esc(miss)}${t.inc?`<br>Median income $${fmt(t.inc)}`:''}${t.o!=null?` · ${t.o}% aged 65+`:''}`};
+ const info=(t,mode)=>{const s=mode?t.s2:t.s;const miss=t.m.split('').filter(Boolean).map(k=>ic(ESSK[k])+ESSN[k]).join(', ')||'none';return `<b>Tract ${esc(t.n)}</b>, ${esc(t.a)}<br>${fmt(t.p)} residents · ${s} of 5 essentials${mode&&t.s2!==t.s?` (today ${t.s})`:''}<br>Missing today: ${miss}${t.inc?`<br>Median income $${fmt(t.inc)}`:''}${t.o!=null?` · ${t.o}% aged 65+`:''}`};
  svg.addEventListener('pointermove',e=>{const p=e.target.closest('path[data-i]');if(!p){hideTip();return}if(cur&&cur!==p)cur.classList.remove('on');cur=p;p.classList.add('on');showTip(e,info(D.t[+p.dataset.i],maps[id].mode))});
  svg.addEventListener('pointerleave',()=>{hideTip();if(cur)cur.classList.remove('on')});
  maps[id]={el,mode:0};
@@ -454,7 +481,7 @@ fetch('scatter.json').then(r=>r.json()).then(j=>{SC=j;drawSC()});
 
 /* embeds: only on a standalone host, where Flourish and Datawrapper iframes are allowed */
 if(TOP){
- if(FLO_PUBLISHED)document.querySelectorAll('[data-flo]').forEach(el=>{el.innerHTML=`<iframe class="emb" title="Flourish chart" src="https://flo.uri.sh/visualisation/${el.dataset.flo}/embed" style="height:${el.dataset.h}px" scrolling="no"></iframe>`;el.classList.remove('sc');el.style.height='auto'});
+ if(FLO_PUBLISHED)document.querySelectorAll('[data-flo]').forEach(el=>{el.innerHTML=`<iframe class="emb" title="Flourish chart" src="https://flo.uri.sh/visualisation/${el.dataset.flo}/embed" style="height:${el.dataset.h}px" scrolling="no" loading="eager"></iframe>`;el.classList.remove('sc');el.style.height='auto'});
  document.querySelectorAll('[data-dw]').forEach(el=>{const id=EMBED.dw[el.dataset.dw];if(id)el.innerHTML=`<iframe class="emb" title="Datawrapper chart" src="https://datawrapper.dwcdn.net/${id}/" style="height:${el.dataset.h}px" scrolling="no"></iframe>`});
 }
 }
