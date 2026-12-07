@@ -195,6 +195,22 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
 </div></section>
 
 <style>
+.photos{padding-top:0}
+.pgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.photos figure{margin:0}
+.photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--soft)}
+.photos figcaption{font-size:14.5px;margin-top:8px}
+.photos figcaption small{display:block;font-size:13px;color:var(--mute);margin-top:3px}
+.photos figcaption small a{color:inherit}
+@media(max-width:820px){.pgrid3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band photos" id="photos"><div class="wrap pgrid3">
+ <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Centre_Street%2C_West_Roxbury.jpg" alt="Centre Street in West Roxbury: shops on one side, parked cars along the road." onerror="this.closest('section').hidden=true"><figcaption><b>Centre Street, West Roxbury.</b> Built for the car: parking out front, shops spread along one long road.<small>Photo: Biruitorul, <a href="https://commons.wikimedia.org/wiki/File:Centre_Street,_West_Roxbury.jpg">Wikimedia Commons</a>, public domain.</small></figcaption></figure>
+ <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/MBTA_route_32_bus_at_Cleary_Square%2C_October_2020.JPG/1280px-MBTA_route_32_bus_at_Cleary_Square%2C_October_2020.JPG" alt="An MBTA route 32 bus at Cleary Square, Hyde Park, among cars." onerror="this.closest('section').hidden=true"><figcaption><b>Cleary Square, Hyde Park.</b> The bus reaches the square, but most left-out tracts around it have no frequent service.<small>Photo: Pi.1415926535, <a href="https://commons.wikimedia.org/wiki/File:MBTA_route_32_bus_at_Cleary_Square,_October_2020.JPG">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</small></figcaption></figure>
+ <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Passengers_boarding_MBTA_39_bus_March_2025.jpg/1280px-Passengers_boarding_MBTA_39_bus_March_2025.jpg" alt="Passengers, seen from behind, boarding an MBTA route 39 bus on Huntington Avenue." onerror="this.closest('section').hidden=true"><figcaption><b>Huntington Avenue, Boston.</b> In the city's core, a frequent bus is a short walk away. When the keys go, this is the lifeline.<small>Photo: 4300streetcar, <a href="https://commons.wikimedia.org/wiki/File:Passengers_boarding_MBTA_39_bus_March_2025.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small></figcaption></figure>
+</div></section>
+
+<style>
 .svc{background:var(--soft)}
 .sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:10px}
 .sgrid .card{background:var(--bg)}.sgrid h3{margin-bottom:.3em}.sgrid .card p{margin:0 0 .4em}
@@ -321,7 +337,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 <li>OpenStreetMap, snapshot of 5 November 2026 (groceries, parks, clinics, schools).</li>
 <li>MBTA GTFS feed, Fall 2026 (version D, published 3 Nov 2026), weekday of 4 Nov 2026.</li>
 <li>Massachusetts DESE School and District Profiles, accessed 5 November 2026.</li>
-<li>Walk Score, walkscore.com. Foley et al., American Journal of Public Health (2002). Annals of Family Medicine (2025). HRSA shortage-designation criteria. GBH News, 6 June 2025. STAT News (2022). City of Boston, Age Strong Shuttle.</li></ul></details>
+<li>Walk Score, walkscore.com. Foley et al., American Journal of Public Health (2002). Annals of Family Medicine (2025). HRSA shortage-designation criteria. GBH News, 6 June 2025. STAT News (2022). City of Boston, Age Strong Shuttle.</li><li>Photos: Wikimedia Commons (Biruitorul, public domain; Pi.1415926535, CC BY-SA 4.0; 4300streetcar, CC BY 4.0).</li></ul></details>
 <details><summary>Datasets</summary><p>Submitted with this site: the tract-level access scores (205 tracts), the ACS demographics, the density-income-clinic table behind the scatter, the neighbourhood what-if table, and a data dictionary, as CSV and one Excel workbook.</p></details>
 <details><summary>How this was made (AI statement)</summary>
 <p>The idea, the analysis and the critical decisions are the team's. Data collection was done with the Muse agent, which pulled the Census tracts, ACS data, OpenStreetMap amenities, MBTA GTFS feed and DESE school list, matched the schools, and scored all 205 tracts. Presentation was built with Claude, which turned those checked numbers into the maps, charts, film and this website. Charts were also built in Flourish and Datawrapper. The team checked the definitions, the clinic and school decisions, and every headline figure against the source files.</p></details>
