@@ -140,6 +140,7 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
 .dbt i{position:absolute;top:27px;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--bg)}
 .dbt s{position:absolute;top:27px;height:3px;background:var(--grey);transform:translateY(-50%);opacity:.5}
 .dbt em{position:absolute;top:0;font-style:normal;font-size:13.5px;font-weight:600;transform:translateX(-50%);white-space:nowrap}
+.pgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:36px}.pgrid2 figure{margin:0}.pgrid2 img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:var(--bg)}.pgrid2 figcaption{font-size:14.5px;margin-top:8px}.pgrid2 figcaption small{display:block;font-size:13px;color:var(--mute);margin-top:3px}.pgrid2 figcaption small a{color:inherit}@media(max-width:700px){.pgrid2{grid-template-columns:minmax(0,1fr)}}
 .quote{border-left:4px solid var(--red);padding:4px 0 4px 18px;margin:26px 0 0;font-size:18px;max-width:52ch}
 .quote cite{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:8px}
 .drive{display:grid;gap:12px;margin-top:10px}
@@ -165,6 +166,11 @@ nav b{font-weight:800;margin-right:auto;padding-right:14px}nav a{text-decoration
   <p class="src">Source: Foley et al., American Journal of Public Health, 2002.</p>
   <a class="flo" href="https://datawrapper.dwcdn.net/3Nh5t/1/">Interactive version in Datawrapper</a>
  </div>
+</div>
+<div class="pgrid2">
+ <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Aerobics_class.jpg/1280px-Aerobics_class.jpg" alt="Older women and men in an exercise class at a senior center, arms outstretched." onerror="this.closest('.pgrid2').hidden=true"><figcaption><b>Active and independent.</b> An exercise class at a senior center in Rockville, Maryland. Most older adults want to stay in their homes, and a clinic within walking distance helps them do it.<small>Photo: Bill Branson, National Cancer Institute, <a href="https://commons.wikimedia.org/wiki/File:Aerobics_class.jpg">Wikimedia Commons</a>, public domain.</small></figcaption></figure>
+ <figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/A_SMALL_PARK_ON_SHEEPSHEAD_BAY_-_NARA_-_547870.jpg/1280px-A_SMALL_PARK_ON_SHEEPSHEAD_BAY_-_NARA_-_547870.jpg" alt="Older residents sitting on benches in the sun in a small waterfront park." onerror="this.closest('.pgrid2').hidden=true"><figcaption><b>What is within reach.</b> Older residents in a small park on Sheepshead Bay, Brooklyn, 1973. A bench and a park are close to almost every Bostonian; a doctor often is not.<small>Photo: Arthur Tress, U.S. National Archives, <a href="https://commons.wikimedia.org/wiki/File:A_SMALL_PARK_ON_SHEEPSHEAD_BAY_-_NARA_-_547870.jpg">Wikimedia Commons</a>, public domain.</small></figcaption></figure>
+ <p class="src" style="grid-column:1/-1;margin:0">These photos show older adults in general; they are not residents of the tracts in our data.</p>
 </div>
 </div></section>
 
@@ -337,7 +343,7 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
 <li>OpenStreetMap, snapshot of 5 November 2026 (groceries, parks, clinics, schools).</li>
 <li>MBTA GTFS feed, Fall 2026 (version D, published 3 Nov 2026), weekday of 4 Nov 2026.</li>
 <li>Massachusetts DESE School and District Profiles, accessed 5 November 2026.</li>
-<li>Walk Score, walkscore.com. Foley et al., American Journal of Public Health (2002). Annals of Family Medicine (2025). HRSA shortage-designation criteria. GBH News, 6 June 2025. STAT News (2022). City of Boston, Age Strong Shuttle.</li><li>Photos: Wikimedia Commons (Biruitorul, public domain; Pi.1415926535, CC BY-SA 4.0; 4300streetcar, CC BY 4.0).</li></ul></details>
+<li>Walk Score, walkscore.com. Foley et al., American Journal of Public Health (2002). Annals of Family Medicine (2025). HRSA shortage-designation criteria. GBH News, 6 June 2025. STAT News (2022). City of Boston, Age Strong Shuttle.</li><li>Photos: Wikimedia Commons (Biruitorul, public domain; Pi.1415926535, CC BY-SA 4.0; 4300streetcar, CC BY 4.0; Bill Branson, National Cancer Institute, public domain; Arthur Tress, U.S. National Archives, public domain).</li></ul></details>
 <details><summary>Datasets</summary><p>Submitted with this site: the tract-level access scores (205 tracts), the ACS demographics, the density-income-clinic table behind the scatter, the neighbourhood what-if table, and a data dictionary, as CSV and one Excel workbook.</p></details>
 <details><summary>How this was made (AI statement)</summary>
 <p>The idea, the analysis and the critical decisions are the team's. Data collection was done with the Muse agent, which pulled the Census tracts, ACS data, OpenStreetMap amenities, MBTA GTFS feed and DESE school list, matched the schools, and scored all 205 tracts. Presentation was built with Claude, which turned those checked numbers into the maps, charts, film and this website. Charts were also built in Flourish and Datawrapper. The team checked the definitions, the clinic and school decisions, and every headline figure against the source files.</p></details>
