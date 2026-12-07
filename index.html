@@ -483,6 +483,10 @@ fetch('scatter.json').then(r=>r.json()).then(j=>{SC=j;drawSC()});
 if(TOP){
  if(FLO_PUBLISHED)document.querySelectorAll('[data-flo]').forEach(el=>{el.innerHTML=`<iframe class="emb" title="Flourish chart" src="https://flo.uri.sh/visualisation/${el.dataset.flo}/embed" style="height:${el.dataset.h}px" scrolling="no" loading="eager"></iframe>`;el.classList.remove('sc');el.style.height='auto'});
  document.querySelectorAll('[data-dw]').forEach(el=>{const id=EMBED.dw[el.dataset.dw];if(id)el.innerHTML=`<iframe class="emb" title="Datawrapper chart" src="https://datawrapper.dwcdn.net/${id}/" style="height:${el.dataset.h}px" scrolling="no"></iframe>`});
+ /* Flourish draws only after a resize or scroll; nudge each chart once it loads so it shows on landing (e.g. at #who) */
+ const nudge=f=>{const h=parseInt(f.style.height);f.style.height=(h+1)+'px';requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.height=h+'px'}))};
+ document.querySelectorAll('iframe.emb').forEach(f=>f.addEventListener('load',()=>{nudge(f);setTimeout(()=>nudge(f),1200)}));
+ if(location.hash){const t=document.querySelector(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),50)}
 }
 }
 </script>
